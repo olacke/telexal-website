@@ -26,3 +26,12 @@
 
 /
   Cache-Control: public, max-age=3600, must-revalidate
+
+# Page de signature des contrats : jamais indexée ni mise en cache (lien personnel)
+/signature
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/signature.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

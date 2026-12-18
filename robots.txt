@@ -8,6 +8,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /_headers
 Disallow: /_redirects
+Disallow: /signature
 
 # Moteurs de recherche IA et assistants (recherche, citations, réponses en direct)
 User-agent: OAI-SearchBot
@@ -26,6 +27,7 @@ User-agent: DuckAssistBot
 User-agent: MistralAI-User
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
+Disallow: /signature
 
 Sitemap: https://www.telexal.fr/sitemap.xml
 

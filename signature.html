@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Signature de votre contrat · Telexal</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bleu: #007098; --bleu-fonce: #005a7a; --orange: #F05A0A; --texte: #1f2933; --gris: #52606d; --clair: #f4f7f9; --bord: #d9e2e8; --ok: #0f8a5f; --err: #b42318; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', Arial, sans-serif; color: var(--texte); background: var(--clair); font-size: 15px; line-height: 1.55; }
+header.bandeau { background: #fff; border-bottom: 1px solid var(--bord); position: sticky; top: 0; z-index: 10; }
+.bandeau .int { max-width: 920px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bandeau img { height: 34px; display: block; }
+.etapes { display: flex; gap: 6px; font-size: 12.5px; color: var(--gris); flex-wrap: wrap; justify-content: flex-end; }
+.etapes span { padding: 3px 10px; border-radius: 99px; background: var(--clair); white-space: nowrap; }
+.etapes span.fait { background: #e3f4ec; color: var(--ok); }
+.etapes span.actif { background: var(--bleu); color: #fff; }
+main { max-width: 920px; margin: 0 auto; padding: 22px 18px 80px; }
+.carte { background: #fff; border: 1px solid var(--bord); border-radius: 10px; padding: 22px 24px; margin-bottom: 18px; }
+h1.page { font-size: 22px; color: var(--bleu); margin: 0 0 4px; line-height: 1.3; }
+.sous { color: var(--gris); margin: 0; font-size: 14px; }
+.message { background: #fff4ec; border: 1px solid #f7c6a6; color: #8a3a0a; border-radius: 8px; padding: 12px 14px; margin-top: 14px; }
+.aide { font-size: 13px; color: var(--gris); }
+.siren { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.siren input { font: inherit; padding: 9px 12px; border: 1px solid var(--bord); border-radius: 7px; width: 170px; letter-spacing: 1px; }
+button, .bouton { font: inherit; font-weight: 600; border: 0; border-radius: 7px; padding: 10px 18px; cursor: pointer; background: var(--bleu); color: #fff; }
+button:hover { background: var(--bleu-fonce); }
+button.second { background: #fff; color: var(--bleu); border: 1px solid var(--bleu); }
+button.second:hover { background: #eef6f9; }
+button.lien { background: none; color: var(--gris); padding: 4px 6px; font-weight: 500; text-decoration: underline; }
+button:disabled { opacity: .55; cursor: wait; }
+label.case { display: flex; gap: 9px; align-items: flex-start; cursor: pointer; font-size: 14px; }
+label.case input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--bleu); flex: none; }
+
+/* Contrat */
+#contrat { font-size: 14px; line-height: 1.65; }
+#contrat p { margin: 0 0 9px; }
+#contrat ul { margin: 2px 0 10px; padding-left: 0; list-style: none; }
+#contrat li { position: relative; padding-left: 16px; margin: 0 0 5px; }
+#contrat li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; background: var(--bleu); border-radius: 1px; }
+#contrat h1 { font-size: 19px; color: var(--bleu); margin: 34px 0 10px; padding-top: 18px; border-top: 1px solid var(--bord); }
+#contrat section:first-child h1 { border-top: 0; padding-top: 0; margin-top: 0; text-transform: uppercase; letter-spacing: .02em; }
+#contrat h2 { font-size: 15px; color: var(--bleu); margin: 20px 0 8px; padding-left: 9px; border-left: 3px solid var(--orange); }
+#contrat h3 { font-size: 14px; margin: 14px 0 6px; }
+#contrat .partie + .partie { margin-top: 10px; }
+details.partie-repliee { border-top: 1px solid var(--bord); margin-top: 26px; padding-top: 12px; }
+details.partie-repliee > summary { cursor: pointer; color: var(--bleu); font-weight: 600; font-size: 15px; list-style: none; }
+details.partie-repliee > summary::before { content: '▸ '; }
+details.partie-repliee[open] > summary::before { content: '▾ '; }
+details.partie-repliee > summary span { color: var(--gris); font-weight: 400; font-size: 13px; }
+
+.var input, .var select, .var textarea { font: inherit; font-size: 14px; color: var(--texte); background: #fff8f3; border: 1px solid #f3b48c; border-radius: 5px; padding: 1px 7px; margin: 1px 0; max-width: 100%; }
+.var input { min-width: 9ch; }
+.var.rempli input, .var.rempli select, .var.rempli textarea { background: #eef7fa; border-color: #9cc9d8; }
+.var input:focus, .var select:focus, .var textarea:focus { outline: 2px solid var(--bleu); outline-offset: 1px; background: #fff; }
+.var textarea { display: block; width: 100%; margin: 4px 0; padding: 6px 8px; resize: vertical; }
+.var.fixe { font-weight: 600; }
+.var.siren input { letter-spacing: 1px; }
+.var .ppe-precision { display: block; width: 100%; margin-top: 4px; }
+.var.manque input, .var.manque select, .var.manque textarea { border-color: var(--err); box-shadow: 0 0 0 2px #fbd5d1; }
+
+/* Pièces */
+.piece { border: 1px solid var(--bord); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+.piece .tete { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.piece .titre { font-weight: 500; }
+.piece .etat { font-size: 12px; padding: 2px 9px; border-radius: 99px; background: var(--clair); color: var(--gris); white-space: nowrap; }
+.piece .etat.ok { background: #e3f4ec; color: var(--ok); }
+.piece .etat.requis { background: #fdecea; color: var(--err); }
+.piece ul { list-style: none; padding: 0; margin: 8px 0 0; font-size: 13px; }
+.piece li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; border-top: 1px dashed var(--bord); }
+.piece label.ajout { display: inline-block; font-weight: 600; font-size: 13px; color: var(--bleu); cursor: pointer; padding: 6px 12px; border: 1px solid var(--bleu); border-radius: 6px; background: #fff; }
+.piece label.ajout input { display: none; }
+.piece.envoi { opacity: .6; }
+
+/* Signature */
+#pad { width: 100%; max-width: 520px; height: 170px; border: 1px dashed #9cb3c0; border-radius: 8px; background: #fff; touch-action: none; display: block; }
+.liste-manque { background: #fdecea; border: 1px solid #f5c2bc; color: var(--err); border-radius: 8px; padding: 10px 14px; font-size: 13.5px; margin: 12px 0; }
+.liste-manque ul { margin: 6px 0 0; padding-left: 18px; }
+.liste-manque a { color: inherit; }
+.code input { font: inherit; font-size: 22px; letter-spacing: 8px; width: 190px; text-align: center; padding: 8px; border: 1px solid var(--bord); border-radius: 8px; }
+.erreur { color: var(--err); font-weight: 500; }
+.ok { color: var(--ok); font-weight: 500; }
+.centre { text-align: center; padding: 50px 24px; }
+.centre .rond { width: 64px; height: 64px; border-radius: 50%; background: #e3f4ec; color: var(--ok); display: flex; align-items: center; justify-content: center; font-size: 34px; margin: 0 auto 16px; }
+.enregistre { font-size: 12px; color: var(--gris); position: fixed; right: 14px; bottom: 12px; background: #fff; border: 1px solid var(--bord); border-radius: 99px; padding: 4px 12px; opacity: 0; transition: opacity .3s; }
+.enregistre.vu { opacity: 1; }
+footer { text-align: center; font-size: 12.5px; color: var(--gris); padding: 10px 18px 30px; }
+@media (max-width: 600px) { .carte { padding: 16px 14px; } .etapes { display: none; } h1.page { font-size: 19px; } }
+</style>
+</head>
+<body>
+<header class="bandeau"><div class="int">
+  <a href="https://www.telexal.fr/"><img src="images/logo-telexal-cropped.webp" alt="Telexal Buro Services"></a>
+  <div class="etapes" id="etapes" hidden><span data-e="1">1. Compléter</span><span data-e="2">2. Justificatifs</span><span data-e="3">3. Signer</span></div>
+</div></header>
+
+<main id="app">
+  <div class="carte centre" id="chargement"><p class="aide">Chargement de votre contrat…</p></div>
+  <noscript><div class="carte centre">Cette page a besoin de JavaScript pour fonctionner.</div></noscript>
+</main>
+<div class="enregistre" id="enregistre">Enregistré</div>
+<footer>TELEXAL · 2, rue Thomas Edison, 67450 Mundolsheim · <a href="tel:+33388183737">03 88 18 37 37</a> · contact@telexal.fr</footer>
+
+<script>
+(function () {
+  "use strict";
+  var API = "https://telexal-d844d161.base44.app/functions/contratPublic";
+  var jeton = (new URLSearchParams(location.search).get("t") || "").toLowerCase();
+  var app = document.getElementById("app");
+  var etat = { valeurs: {}, champs: [], pieces: [], type: "" };
+  var minuterie = null;
+  var luApprouve = false;
+  var signatureVide = true;
+
+  function el(tag, attrs, enfants) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "texte") n.textContent = attrs[k];
+      else if (k === "html") n.innerHTML = attrs[k];
+      else if (k.indexOf("on") === 0) n.addEventListener(k.slice(2), attrs[k]);
+      else n.setAttribute(k, attrs[k]);
+    });
+    (enfants || []).forEach(function (e) { if (e) n.appendChild(typeof e === "string" ? document.createTextNode(e) : e); });
+    return n;
+  }
+
+  function api(action, donnees) {
+    var corps = Object.assign({ t: jeton, action: action }, donnees || {});
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok) { var e = new Error(j.erreur || "Une erreur est survenue."); e.donnees = j; throw e; }
+          return j;
+        });
+      });
+  }
+
+  function ecran(titre, texte, icone) {
+    app.innerHTML = "";
+    app.appendChild(el("div", { class: "carte centre" }, [
+      icone ? el("div", { class: "rond", texte: icone }) : null,
+      el("h1", { class: "page", texte: titre }),
+      el("p", { class: "sous", html: texte })
+    ]));
+  }
+
+  function etapeActive(n) {
+    var bloc = document.getElementById("etapes");
+    bloc.hidden = false;
+    Array.prototype.forEach.call(bloc.children, function (s) {
+      var e = Number(s.getAttribute("data-e"));
+      s.className = e < n ? "fait" : e === n ? "actif" : "";
+    });
+  }
+
+  // ---------- Champs du contrat ----------
+  function champ(nom) { return etat.champs.find(function (c) { return c.nom === nom; }); }
+
+  function valeur(nom) { return String(etat.valeurs[nom] == null ? "" : etat.valeurs[nom]); }
+
+  function fixer(nom, val, source) {
+    etat.valeurs[nom] = val;
+    document.querySelectorAll('.var[data-nom="' + nom + '"]').forEach(function (s) {
+      var champSaisie = s.querySelector("input:not(.ppe-precision), select, textarea");
+      if (champSaisie && champSaisie !== source && champSaisie.value !== val) champSaisie.value = val;
+      s.classList.toggle("rempli", !!String(val).trim());
+      s.classList.remove("manque");
+      ajusterLargeur(s);
+    });
+    majConditions();
+    enregistrerPlusTard();
+  }
+
+  function ajusterLargeur(s) {
+    var i = s.querySelector("input:not(.ppe-precision)");
+    if (i && i.type !== "checkbox") {
+      var c = champ(s.getAttribute("data-nom"));
+      var base = Math.max((i.value || i.placeholder || "").length + 2, 9);
+      i.style.width = Math.min(base, 48) + "ch";
+      if (c && c.type === "siren") i.style.width = "13ch";
+    }
+  }
+
+  function construireVar(s) {
+    var nom = s.getAttribute("data-nom");
+    var c = champ(nom);
+    s.innerHTML = "";
+    if (!c) { s.textContent = "[" + nom + "]"; return; }
+    if (c.lectureSeule) { s.classList.add("fixe"); s.textContent = valeur(nom); return; }
+    var saisie;
+    if (c.type === "zone") {
+      saisie = el("textarea", { rows: "3", placeholder: c.libelle + (c.aide ? " — " + c.aide : "") });
+    } else if (c.type === "choix") {
+      saisie = el("select", {}, [el("option", { value: "", texte: "Choisir…" })].concat(c.options.map(function (o) { return el("option", { value: o, texte: o }); })));
+    } else if (c.type === "ppe") {
+      saisie = el("select", {}, [el("option", { value: "", texte: "Choisir…" }), el("option", { value: "Non", texte: "Non" }), el("option", { value: "Oui", texte: "Oui" })]);
+    } else {
+      saisie = el("input", { type: c.type === "email" ? "email" : c.type === "tel" ? "tel" : "text", placeholder: c.libelle, autocomplete: "off" });
+      if (c.type === "siren") { saisie.setAttribute("inputmode", "numeric"); saisie.setAttribute("maxlength", "11"); s.classList.add("siren"); }
+    }
+    saisie.value = valeur(nom) || (c.defaut && !valeur(nom) && nom !== "personnes-autorisees-courrier-client" ? c.defaut : valeur(nom));
+    if (nom === "personnes-autorisees-courrier-client" && !valeur(nom)) saisie.placeholder = "aucune";
+    saisie.setAttribute("aria-label", c.libelle);
+    saisie.title = c.aide || (c.exemple ? c.libelle + " (ex. " + c.exemple + ")" : c.libelle);
+    saisie.addEventListener("input", function () { fixer(nom, saisie.value, saisie); if (c.type === "ppe") majPpe(s); });
+    saisie.addEventListener("change", function () { fixer(nom, saisie.value, saisie); if (c.type === "ppe") majPpe(s); });
+    if (c.type === "siren") saisie.addEventListener("blur", function () { var v = saisie.value.replace(/\s/g, ""); if (/^\d{9}$/.test(v)) chercherSiren(v, false); });
+    s.appendChild(saisie);
+    if (c.type === "ppe") majPpe(s);
+    s.classList.toggle("rempli", !!valeur(nom).trim());
+    ajusterLargeur(s);
+  }
+
+  function majPpe(s) {
+    var p = s.querySelector(".ppe-precision");
+    if (valeur("ppe-client") === "Oui") {
+      if (!p) {
+        p = el("input", { class: "ppe-precision", type: "text", placeholder: "Précisez : quelle personne, quelle fonction ou quel lien" });
+        p.value = valeur("ppe-precision");
+        p.addEventListener("input", function () { etat.valeurs["ppe-precision"] = p.value; enregistrerPlusTard(); });
+        s.appendChild(p);
+      }
+    } else if (p) p.remove();
+  }
+
+  function conditions() {
+    return {
+      "si-reexpedition": valeur("mode-courrier-client") === "réexpédition",
+      "si-societe-en-creation": !!etat.valeurs["societe-en-creation"]
+    };
+  }
+
+  function majConditions() {
+    var c = conditions();
+    document.querySelectorAll(".cond[data-if]").forEach(function (b) { b.hidden = !c[b.getAttribute("data-if")]; });
+  }
+
+  function afficherContrat(gabarit) {
+    var html = gabarit.replace(/\{\{([A-Za-z0-9-]+)\}\}/g, function (t, nom) { return '<span class="var" data-nom="' + nom + '"></span>'; });
+    var conteneur = document.getElementById("contrat");
+    conteneur.innerHTML = html;
+    // Les conditions générales et les annexes sont repliées (rien à remplir dedans, sauf l'annexe domiciliation).
+    conteneur.querySelectorAll("section.partie").forEach(function (sec, i) {
+      if (i === 0) return;
+      var aRemplir = sec.querySelector(".var");
+      var titre = sec.querySelector("h1");
+      var d = el("details", { class: "partie-repliee" });
+      if (aRemplir) d.open = true;
+      var resume = el("summary", {}, [titre ? titre.textContent : "Suite du contrat", aRemplir ? el("span", { texte: "  · à compléter" }) : el("span", { texte: "  · à lire" })]);
+      if (titre) titre.remove();
+      sec.parentNode.insertBefore(d, sec);
+      d.appendChild(resume);
+      d.appendChild(sec);
+    });
+    conteneur.querySelectorAll(".var").forEach(construireVar);
+    majConditions();
+  }
+
+  // ---------- Enregistrement ----------
+  function enregistrerPlusTard() {
+    clearTimeout(minuterie);
+    minuterie = setTimeout(enregistrer, 1200);
+  }
+
+  function enregistrer() {
+    clearTimeout(minuterie);
+    return api("enregistrer", { valeurs: etat.valeurs }).then(function (r) {
+      if (r.pieces) { etat.pieces = r.pieces; afficherPieces(); }
+      var b = document.getElementById("enregistre");
+      b.classList.add("vu");
+      setTimeout(function () { b.classList.remove("vu"); }, 1300);
+    }).catch(function (e) { console.warn(e); });
+  }
+
+  // ---------- SIREN ----------
+  function chercherSiren(siren, forcer) {
+    var info = document.getElementById("siren-info");
+    info.className = "aide";
+    info.textContent = "Recherche…";
+    return api("siren", { siren: siren }).then(function (r) {
+      if (!r.trouve) { info.className = "erreur"; info.textContent = r.erreur || "Entreprise introuvable."; return; }
+      fixer("SIREN-client", siren);
+      Object.keys(r.valeurs).forEach(function (k) {
+        if (!champ(k) || !r.valeurs[k]) return;
+        if (forcer || !valeur(k).trim()) fixer(k, r.valeurs[k]);
+      });
+      info.className = "ok";
+      info.textContent = r.ferme ? "Attention : cette entreprise est indiquée comme fermée." : "Informations reprises du registre : vérifiez-les dans le contrat ci-dessous.";
+      if (r.ferme) info.className = "erreur";
+    }).catch(function (e) { info.className = "erreur"; info.textContent = e.message; });
+  }
+
+  // ---------- Pièces ----------
+  function taille(o) { return o > 1048576 ? (o / 1048576).toFixed(1).replace(".", ",") + " Mo" : Math.round(o / 1024) + " Ko"; }
+
+  function afficherPieces() {
+    var bloc = document.getElementById("pieces");
+    if (!bloc) return;
+    bloc.innerHTML = "";
+    etat.pieces.forEach(function (p) {
+      var n = p.fichiers.length;
+      var etiquette = n ? el("span", { class: "etat ok", texte: n > 1 ? n + " fichiers" : "Déposée" }) : p.requis ? el("span", { class: "etat requis", texte: "Obligatoire" }) : el("span", { class: "etat", texte: "Facultatif" });
+      var entree = el("input", { type: "file", accept: "application/pdf,image/jpeg,image/png,image/webp", multiple: "multiple" });
+      entree.addEventListener("change", function () { deposer(p.code, Array.prototype.slice.call(entree.files), carte); entree.value = ""; });
+      var carte = el("div", { class: "piece", id: "piece-" + p.code }, [
+        el("div", { class: "tete" }, [el("span", { class: "titre", texte: p.libelle }), el("span", {}, [etiquette, " ", el("label", { class: "ajout" }, [n ? "Ajouter" : "Déposer", entree])])]),
+        n ? el("ul", {}, p.fichiers.map(function (f) {
+          return el("li", {}, [el("span", { texte: f.nom + " · " + taille(f.taille) }), el("button", { class: "lien", type: "button", texte: "Retirer", onclick: function () { retirer(f.id); } })]);
+        })) : null
+      ]);
+      bloc.appendChild(carte);
+    });
+  }
+
+  function lireBase64(blob) {
+    return new Promise(function (ok, ko) {
+      var r = new FileReader();
+      r.onload = function () { ok(String(r.result).split(",")[1]); };
+      r.onerror = ko;
+      r.readAsDataURL(blob);
+    });
+  }
+
+  function compresser(fichier) {
+    if (!/^image\//.test(fichier.type) || fichier.size < 1500000) return Promise.resolve({ blob: fichier, type: fichier.type, nom: fichier.name });
+    return new Promise(function (ok) {
+      var img = new Image();
+      var url = URL.createObjectURL(fichier);
+      img.onload = function () {
+        var max = 2200, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement("canvas");
+        c.width = Math.round(w * k); c.height = Math.round(h * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) { ok({ blob: b || fichier, type: b ? "image/jpeg" : fichier.type, nom: fichier.name.replace(/\.[^.]+$/, "") + ".jpg" }); }, "image/jpeg", 0.85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); ok({ blob: fichier, type: fichier.type, nom: fichier.name }); };
+      img.src = url;
+    });
+  }
+
+  function deposer(code, fichiers, carte) {
+    if (!fichiers.length) return;
+    carte.classList.add("envoi");
+    var chaine = Promise.resolve();
+    var erreurs = [];
+    fichiers.forEach(function (f) {
+      chaine = chaine.then(function () {
+        if (["application/pdf", "image/jpeg", "image/png", "image/webp"].indexOf(f.type) < 0) { erreurs.push(f.name + " : format non accepté (PDF, JPG, PNG)"); return; }
+        return compresser(f).then(function (x) {
+          if (x.blob.size > 10 * 1048576) { erreurs.push(f.name + " : plus de 10 Mo"); return; }
+          return lireBase64(x.blob).then(function (b64) {
+            return api("piece", { code: code, nom: x.nom, mime: x.type, contenu: b64 }).then(function (r) { etat.pieces = r.pieces; });
+          });
+        }).catch(function (e) { erreurs.push(f.name + " : " + e.message); });
+      });
+    });
+    chaine.then(function () {
+      afficherPieces();
+      if (erreurs.length) alerteDans("pieces-erreur", erreurs.join(" · "));
+      else alerteDans("pieces-erreur", "");
+    });
+  }
+
+  function retirer(id) {
+    api("supprimerPiece", { id: id }).then(function (r) { etat.pieces = r.pieces; afficherPieces(); }).catch(function (e) { alerteDans("pieces-erreur", e.message); });
+  }
+
+  function alerteDans(id, texte) {
+    var n = document.getElementById(id);
+    if (n) { n.textContent = texte; n.hidden = !texte; }
+  }
+
+  // ---------- Contrôle avant signature ----------
+  function manquants() {
+    var m = [];
+    var enCreation = !!etat.valeurs["societe-en-creation"];
+    etat.champs.forEach(function (c) {
+      var v = valeur(c.nom).trim();
+      var manque = false;
+      if (c.nom === "SIREN-client") manque = !enCreation && !/^\d{9}$/.test(v.replace(/\s/g, ""));
+      else if (c.type === "ppe") manque = ["Oui", "Non"].indexOf(v) < 0 || (v === "Oui" && !valeur("ppe-precision").trim());
+      else if (c.type === "tel") manque = (v.match(/\d/g) || []).length < 8;
+      else if (c.requis === "si-reexpedition") manque = valeur("mode-courrier-client") === "réexpédition" && !v;
+      else if (c.requis === true) manque = !v;
+      if (manque) m.push({ libelle: c.libelle, nom: c.nom });
+    });
+    etat.pieces.forEach(function (p) { if (p.requis && !p.fichiers.length) m.push({ libelle: "Pièce : " + p.libelle, piece: p.code }); });
+    return m;
+  }
+
+  function afficherManquants(liste, depuisServeur) {
+    var bloc = document.getElementById("manque");
+    bloc.innerHTML = "";
+    document.querySelectorAll(".var.manque").forEach(function (s) { s.classList.remove("manque"); });
+    if (!liste.length) { bloc.hidden = true; return; }
+    bloc.hidden = false;
+    var ul = el("ul");
+    liste.forEach(function (m) {
+      var libelle = typeof m === "string" ? m : m.libelle;
+      var a = el("a", { href: "#", texte: libelle });
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var cible = m.nom ? document.querySelector('.var[data-nom="' + m.nom + '"]') : m.piece ? document.getElementById("piece-" + m.piece) : null;
+        if (cible) {
+          var det = cible.closest("details");
+          if (det) det.open = true;
+          cible.scrollIntoView({ behavior: "smooth", block: "center" });
+          var f = cible.querySelector("input, select, textarea");
+          if (f) setTimeout(function () { f.focus(); }, 350);
+        }
+      });
+      ul.appendChild(el("li", {}, [a]));
+      if (m.nom) document.querySelectorAll('.var[data-nom="' + m.nom + '"]').forEach(function (s) { s.classList.add("manque"); });
+    });
+    bloc.appendChild(el("strong", { texte: depuisServeur ? "Il manque encore :" : "Avant de signer, complétez :" }));
+    bloc.appendChild(ul);
+  }
+
+  // ---------- Signature manuscrite ----------
+  function initPad() {
+    var c = document.getElementById("pad");
+    var ctx = c.getContext("2d");
+    var dessin = false, dernier = null;
+    function dimensionner() {
+      var r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+      c.width = Math.round(r.width * d); c.height = Math.round(r.height * d);
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      ctx.lineWidth = 2.2; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#10243e";
+      signatureVide = true;
+    }
+    function point(e) { var r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+    c.addEventListener("pointerdown", function (e) { dessin = true; dernier = point(e); c.setPointerCapture(e.pointerId); });
+    c.addEventListener("pointermove", function (e) {
+      if (!dessin) return;
+      var p = point(e);
+      ctx.beginPath(); ctx.moveTo(dernier.x, dernier.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      dernier = p; signatureVide = false;
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (t) { c.addEventListener(t, function () { dessin = false; }); });
+    document.getElementById("effacer").addEventListener("click", function () { ctx.clearRect(0, 0, c.width, c.height); signatureVide = true; });
+    dimensionner();
+    window.addEventListener("resize", function () { if (signatureVide) dimensionner(); });
+  }
+
+  function imageSignature() {
+    var c = document.getElementById("pad");
+    var sortie = document.createElement("canvas");
+    var k = Math.min(1, 900 / c.width);
+    sortie.width = Math.round(c.width * k); sortie.height = Math.round(c.height * k);
+    sortie.getContext("2d").drawImage(c, 0, 0, sortie.width, sortie.height);
+    return sortie.toDataURL("image/png");
+  }
+
+  // ---------- Parcours de signature ----------
+  function demanderCode(bouton) {
+    var info = document.getElementById("signer-info");
+    luApprouve = document.getElementById("lu").checked;
+    var m = manquants();
+    afficherManquants(m, false);
+    if (m.length) { info.textContent = ""; document.getElementById("manque").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (!luApprouve) { info.className = "erreur"; info.textContent = "Cochez « J'ai lu et j'approuve le contrat »."; return; }
+    if (signatureVide) { info.className = "erreur"; info.textContent = "Signez dans le cadre ci-dessus."; return; }
+    bouton.disabled = true;
+    info.className = "aide"; info.textContent = "Envoi du code…";
+    clearTimeout(minuterie);
+    api("code", { valeurs: etat.valeurs, lu_approuve: true }).then(function (r) {
+      info.className = "ok";
+      info.textContent = "Code envoyé à " + r.email + ". Il est valable 10 minutes.";
+      document.getElementById("bloc-code").hidden = false;
+      document.getElementById("code").focus();
+      etapeActive(3);
+    }).catch(function (e) {
+      info.className = "erreur"; info.textContent = e.message;
+      if (e.donnees && e.donnees.manquants) afficherManquants(e.donnees.manquants, true);
+    }).then(function () { bouton.disabled = false; });
+  }
+
+  function signer(bouton) {
+    var info = document.getElementById("code-info");
+    var code = document.getElementById("code").value.replace(/\D/g, "");
+    if (code.length !== 6) { info.className = "erreur"; info.textContent = "Le code compte 6 chiffres."; return; }
+    if (signatureVide) { info.className = "erreur"; info.textContent = "Votre signature a été effacée : signez à nouveau dans le cadre."; return; }
+    bouton.disabled = true;
+    info.className = "aide"; info.textContent = "Signature en cours…";
+    api("signer", { code: code, signature: imageSignature(), lu_approuve: document.getElementById("lu").checked }).then(function (r) {
+      window.scrollTo(0, 0);
+      etapeActive(4);
+      ecran("Merci, votre contrat est signé", "Signé le " + r.signe_client_le + ". Telexal vérifie votre dossier et vous envoie le contrat contresigné en PDF par e-mail.", "✓");
+    }).catch(function (e) {
+      info.className = "erreur";
+      info.textContent = e.message + (e.donnees && e.donnees.restants != null ? " Essais restants : " + e.donnees.restants + "." : "");
+      if (e.donnees && e.donnees.manquants) afficherManquants(e.donnees.manquants, true);
+      bouton.disabled = false;
+    });
+  }
+
+  function construire(d) {
+    etat.valeurs = d.valeurs || {};
+    etat.champs = d.champs || [];
+    etat.pieces = d.pieces || [];
+    etat.type = d.type;
+    app.innerHTML = "";
+    etapeActive(1);
+
+    var dom = d.type !== "bureau";
+    var entete = el("div", { class: "carte" }, [
+      el("h1", { class: "page", texte: d.titre }),
+      el("p", { class: "sous", texte: "Contrat n° " + d.reference + " · " + d.libelle_type }),
+      el("p", { class: "aide", html: "Complétez les cases en orange directement dans le texte du contrat, déposez vos justificatifs, puis signez. Vos réponses sont enregistrées au fur et à mesure : vous pouvez revenir plus tard avec le même lien." }),
+      d.message ? el("div", { class: "message" }, [el("strong", { texte: "Message de Telexal : " }), d.message]) : null
+    ]);
+    app.appendChild(entete);
+
+    var sirenSaisie = el("input", { type: "text", inputmode: "numeric", maxlength: "11", placeholder: "123 456 789", "aria-label": "SIREN" });
+    sirenSaisie.value = valeur("SIREN-client");
+    var creation = el("input", { type: "checkbox" });
+    creation.checked = !!etat.valeurs["societe-en-creation"];
+    creation.addEventListener("change", function () { etat.valeurs["societe-en-creation"] = creation.checked; majConditions(); enregistrerPlusTard(); afficherPieces(); });
+    app.appendChild(el("div", { class: "carte" }, [
+      el("strong", { texte: "Gagnez du temps : saisissez votre SIREN" }),
+      el("div", { class: "siren" }, [
+        sirenSaisie,
+        el("button", { type: "button", class: "second", texte: "Remplir avec le registre", onclick: function () {
+          var v = sirenSaisie.value.replace(/\s/g, "");
+          if (!/^\d{9}$/.test(v)) { var i = document.getElementById("siren-info"); i.className = "erreur"; i.textContent = "Le SIREN compte 9 chiffres."; return; }
+          chercherSiren(v, true);
+        } })
+      ]),
+      el("p", { id: "siren-info", class: "aide", texte: "La dénomination, la forme juridique et le représentant légal sont repris des registres publics." }),
+      dom ? el("label", { class: "case" }, [creation, "Ma société est en cours d'immatriculation (pas encore de SIREN)"]) : null
+    ]));
+
+    var contrat = el("div", { class: "carte" }, [el("div", { id: "contrat" })]);
+    app.appendChild(contrat);
+    afficherContrat(d.gabarit);
+
+    var unique = el("input", { type: "checkbox" });
+    unique.checked = !!etat.valeurs["be-est-representant"];
+    unique.addEventListener("change", function () {
+      etat.valeurs["be-est-representant"] = unique.checked;
+      enregistrer();
+    });
+    app.appendChild(el("div", { class: "carte" }, [
+      el("h2", { class: "page", texte: "Vos justificatifs" }),
+      el("p", { class: "aide", texte: "PDF, JPG ou PNG, 10 Mo au plus par fichier. Une photo nette prise avec votre téléphone convient." }),
+      dom ? el("label", { class: "case", style: "margin:10px 0 14px" }, [unique, "Le représentant légal est le seul bénéficiaire effectif (pas besoin d'une deuxième pièce d'identité)"]) : null,
+      el("div", { id: "pieces" }),
+      el("p", { id: "pieces-erreur", class: "erreur", hidden: "hidden" })
+    ]));
+    afficherPieces();
+
+    var lu = el("input", { type: "checkbox", id: "lu" });
+    lu.addEventListener("change", function () { etapeActive(lu.checked ? 3 : 2); });
+    var boutonCode = el("button", { type: "button", texte: "Recevoir mon code de signature" });
+    boutonCode.addEventListener("click", function () { demanderCode(boutonCode); });
+    var boutonSigner = el("button", { type: "button", texte: "Signer le contrat" });
+    boutonSigner.addEventListener("click", function () { signer(boutonSigner); });
+    var champCode = el("input", { type: "text", id: "code", inputmode: "numeric", autocomplete: "one-time-code", maxlength: "6", placeholder: "••••••" });
+    champCode.addEventListener("keydown", function (e) { if (e.key === "Enter") signer(boutonSigner); });
+
+    app.appendChild(el("div", { class: "carte" }, [
+      el("h2", { class: "page", texte: "Signature" }),
+      el("div", { id: "manque", class: "liste-manque", hidden: "hidden" }),
+      el("label", { class: "case", style: "margin:6px 0 16px" }, [lu, el("span", { html: "J'ai lu et j'approuve le contrat ci-dessus, conditions générales et annexes comprises, et je certifie exactes les informations saisies." })]),
+      el("p", { class: "aide", texte: "Signez avec la souris ou le doigt :" }),
+      el("canvas", { id: "pad" }),
+      el("p", {}, [el("button", { type: "button", id: "effacer", class: "lien", texte: "Effacer la signature" })]),
+      el("p", {}, [boutonCode]),
+      el("p", { id: "signer-info", class: "aide", texte: "Un code à 6 chiffres sera envoyé à " + valeur("email-client") + " pour confirmer votre identité." }),
+      el("div", { id: "bloc-code", class: "code", hidden: "hidden" }, [
+        el("p", { class: "aide", texte: "Saisissez le code reçu par e-mail :" }),
+        el("p", {}, [champCode, " ", boutonSigner]),
+        el("p", { id: "code-info", class: "aide" })
+      ])
+    ]));
+    initPad();
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") enregistrer(); });
+  }
+
+  if (!/^[a-f0-9]{64}$/.test(jeton)) {
+    ecran("Lien incomplet", "Ouvrez le lien reçu par e-mail en entier, ou contactez Telexal au <a href=\"tel:+33388183737\">03 88 18 37 37</a>.");
+    return;
+  }
+  api("charger").then(function (d) {
+    if (d.etat === "a_signer") construire(d);
+    else if (d.etat === "signe") ecran("Contrat signé", "Vous avez signé le contrat " + d.reference + " le " + d.signe_client_le + ". Telexal le vérifie et vous envoie la version contresignée par e-mail.", "✓");
+    else if (d.etat === "valide") ecran("Contrat validé", "Le contrat " + d.reference + " est signé par les deux parties. Vous l'avez reçu en PDF par e-mail.", "✓");
+    else if (d.etat === "expire") ecran("Lien expiré", "Ce lien n'est plus valable. Contactez Telexal au <a href=\"tel:+33388183737\">03 88 18 37 37</a> pour en recevoir un nouveau.");
+    else ecran("Contrat indisponible", "Ce contrat n'est plus proposé à la signature. Pour toute question : <a href=\"tel:+33388183737\">03 88 18 37 37</a>.");
+  }).catch(function (e) {
+    ecran("Lien invalide", (e.message || "") + " Pour toute question : <a href=\"tel:+33388183737\">03 88 18 37 37</a>.");
+  });
+})();
+</script>
+</body>
+</html>
