@@ -72,6 +72,8 @@ label.case input { margin-top: 3px; width: 17px; height: 17px; accent-color: var
 .var.rempli input, .var.rempli select { background-color: transparent; border-bottom: 1.5px solid #9cc9d8; color: var(--texte); }
 .var.facultatif:not(.rempli) input { border-bottom-color: #b8c4cc; background: #f5f8fa; }
 .var.facultatif:not(.rempli) input::placeholder { color: #8a99a6; }
+.var.repris:not(.rempli) input { border-bottom: 1.5px solid #9cc9d8; background: transparent; }
+.var.repris:not(.rempli) input::placeholder { color: var(--texte); font-style: normal; font-weight: 500; }
 .var input:focus, .var select:focus { outline: none; background-color: #e8f4f8; border-bottom: 1.5px solid var(--bleu); }
 .var.manque input, .var.manque select { border-bottom: 2px solid var(--err); background-color: #fdecea; }
 .var.fixe { font-weight: 600; white-space: normal; }
@@ -129,6 +131,7 @@ footer { text-align: center; font-size: 12.5px; color: var(--gris); padding: 10p
   .var input, .var select { background: none !important; border: 0 !important; border-bottom: 1px dotted #888 !important; color: #000 !important; padding: 0 2px; height: auto; }
   .var.rempli input, .var.rempli select { border-bottom: 0 !important; }
   .var input::placeholder { color: transparent; }
+  .var.repris input::placeholder { color: #000 !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 </style>
@@ -233,6 +236,7 @@ footer { text-align: center; font-size: 12.5px; color: var(--gris); padding: 10p
       s.classList.remove("manque");
       ajusterLargeur(s);
     });
+    majRepris(nom);
     majConditions();
     majReste();
     enregistrerPlusTard();
@@ -254,7 +258,7 @@ footer { text-align: center; font-size: 12.5px; color: var(--gris); padding: 10p
     if (c.type === "choix") {
       saisie = el("select", {}, [el("option", { value: "", texte: "choisir" })].concat(c.options.map(function (o) { return el("option", { value: o, texte: o }); })));
     } else {
-      saisie = el("input", { type: "text", placeholder: c.indication || c.libelle, autocomplete: "off", spellcheck: "false" });
+      saisie = el("input", { type: "text", placeholder: indication(c), autocomplete: "off", spellcheck: "false" });
       if (c.type === "siren") { saisie.setAttribute("inputmode", "numeric"); saisie.setAttribute("maxlength", "11"); }
     }
     saisie.value = valeur(nom);
@@ -269,7 +273,27 @@ footer { text-align: center; font-size: 12.5px; color: var(--gris); padding: 10p
     });
     s.appendChild(saisie);
     s.classList.toggle("rempli", !!valeur(nom).trim());
+    s.classList.toggle("repris", !!(c.defautDe && valeur(c.defautDe).trim()));
     ajusterLargeur(s);
+  }
+
+  // Un champ laissé vide peut reprendre un autre champ (comptabilité conservée au domicile).
+  function indication(c) {
+    var repris = c.defautDe ? valeur(c.defautDe).trim() : "";
+    return repris || c.indication || c.libelle;
+  }
+
+  function majRepris(source) {
+    etat.champs.forEach(function (c) {
+      if (c.defautDe !== source) return;
+      document.querySelectorAll('.var[data-nom="' + c.nom + '"]').forEach(function (s) {
+        var i = s.querySelector("input");
+        if (!i) return;
+        i.placeholder = indication(c);
+        s.classList.toggle("repris", !!valeur(source).trim());
+        ajusterLargeur(s);
+      });
+    });
   }
 
   function majConditions() {
