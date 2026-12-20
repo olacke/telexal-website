@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Arimo&display=swap" rel="stylesheet">
 <style>
 :root { --bleu: #007098; --bleu-fonce: #005a7a; --orange: #F05A0A; --texte: #1f2933; --gris: #52606d; --fond: #eef2f5; --bord: #d9e2e8; --ok: #0f8a5f; --err: #b42318; }
 * { box-sizing: border-box; }
@@ -80,6 +80,15 @@ label.case input { margin-top: 3px; width: 17px; height: 17px; accent-color: var
 .bulle { position: absolute; left: 0; top: calc(100% + 6px); z-index: 10; width: max-content; max-width: 300px; white-space: normal; background: #10243e; color: #fff; font-size: 12.5px; font-weight: 400; line-height: 1.45; padding: 7px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
 .bulle::before { content: ''; position: absolute; left: 14px; top: -5px; border: 5px solid transparent; border-top: 0; border-bottom-color: #10243e; }
 
+/* Procuration postale La Poste (pages paysage) */
+.feuille.paysage { width: 297mm; min-height: 0; padding: 12mm 12mm 18mm; }
+.feuille .intro-pv { font-size: 13px; color: var(--gris); margin: 0 0 10px; text-align: left; }
+.feuille .intro-pv b { color: var(--bleu); }
+.pv-page + .pv-page { margin-top: 10mm; padding-top: 10mm; border-top: 1px dashed var(--bord); }
+.pv-fond { position: relative; width: 100%; aspect-ratio: 2048 / 1477; container-type: inline-size; font-family: Arimo, Arial, 'Liberation Sans', Helvetica, sans-serif; color: #0c0c0c; line-height: 1; }
+.pv-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.pv { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+
 /* Pièces */
 .piece { border: 1px solid var(--bord); border-radius: 8px; padding: 12px 14px; margin-top: 10px; }
 .piece .tete { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -113,6 +122,7 @@ footer { text-align: center; font-size: 12.5px; color: var(--gris); padding: 10p
   .feuille { min-height: 0; padding: 24px 18px 40px; font-size: 14px; }
   .feuille .entete img { height: 42px; }
   .feuille .pied { left: 18px; right: 18px; bottom: 12px; }
+  .feuille.paysage { padding: 14px 10px 40px; }
   .var { white-space: normal; }
   .feuille p { text-align: left; }
   h1.page { font-size: 19px; }
@@ -132,6 +142,11 @@ footer { text-align: center; font-size: 12.5px; color: var(--gris); padding: 10p
   .var.rempli input, .var.rempli select { border-bottom: 0 !important; }
   .var input::placeholder { color: transparent; }
   .var.repris input::placeholder { color: #000 !important; }
+  @page paysage { size: A4 landscape; margin: 8mm; }
+  .feuille.paysage { padding: 0; }
+  .feuille.paysage .intro-pv { display: none; }
+  .feuille.paysage .pv-page { page: paysage; break-before: page; break-inside: avoid; margin: 0; padding: 0; border: 0; }
+  .feuille.paysage .pv-fond { width: 262mm; margin: 0 auto; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 </style>
@@ -238,6 +253,7 @@ footer { text-align: center; font-size: 12.5px; color: var(--gris); padding: 10p
     });
     majRepris(nom);
     majConditions();
+    majProcuration();
     majReste();
     enregistrerPlusTard();
   }
@@ -260,6 +276,7 @@ footer { text-align: center; font-size: 12.5px; color: var(--gris); padding: 10p
     } else {
       saisie = el("input", { type: "text", placeholder: indication(c), autocomplete: "off", spellcheck: "false" });
       if (c.type === "siren") { saisie.setAttribute("inputmode", "numeric"); saisie.setAttribute("maxlength", "11"); }
+      if (c.type === "tel") { saisie.setAttribute("inputmode", "tel"); saisie.setAttribute("autocomplete", "tel"); }
     }
     saisie.value = valeur(nom);
     saisie.setAttribute("aria-label", c.libelle);
@@ -296,9 +313,64 @@ footer { text-align: center; font-size: 12.5px; color: var(--gris); padding: 10p
     });
   }
 
+  function estEI() { return !!etat.valeurs["entreprise-individuelle"] && !etat.valeurs["societe-en-creation"]; }
+
   function majConditions() {
-    var c = { "si-reexpedition": valeur("mode-courrier-client") === "réexpédition", "si-societe-en-creation": !!etat.valeurs["societe-en-creation"] };
+    var c = {
+      "si-reexpedition": valeur("mode-courrier-client") === "réexpédition",
+      "si-societe-en-creation": !!etat.valeurs["societe-en-creation"],
+      "si-entreprise-individuelle": estEI(),
+      "si-personne-morale": !estEI()
+    };
     document.querySelectorAll(".cond[data-if]").forEach(function (b) { b.hidden = !c[b.getAttribute("data-if")]; });
+  }
+
+  // ---------- Procuration postale La Poste ----------
+  // Mêmes coordonnées que base44/shared/signature/procuration.ts (pixels de l'image 2048 × 1477).
+  var PV = {
+    police: 26,
+    cases: { x0: 835.5, pas: (1965.5 - 835.5) / 38, nombre: 38, base: 319 },
+    siret: { base: 268, cases: [[1515, 1538], [1547, 1571], [1580, 1603], [1613, 1636], [1646, 1669], [1679, 1702], [1711, 1735], [1744, 1768], [1777, 1801], [1810, 1833], [1843, 1866], [1876, 1899], [1908, 1932], [1941, 1965]] },
+    representant: { x0: 275, x1: 622, base: 652 },
+    qualite: { x0: 949, x1: 1296, base: 652 }
+  };
+  function cqw(px) { return (px * 100 / 2048).toFixed(4) + "cqw"; }
+  function echap(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function pvLettre(car, centre, base) {
+    return '<span style="position:absolute;left:' + cqw(centre - 20) + ";width:" + cqw(40) + ";top:" + cqw(base - 0.8465 * PV.police) + ";font-size:" + cqw(PV.police) + ';line-height:1;text-align:center">' + echap(car) + "</span>";
+  }
+  function pvLibre(texte, x0, x1, base) {
+    var t = String(texte || "").trim();
+    if (!t) return "";
+    var dispo = x1 - x0 - 8, p = PV.police;
+    if (t.length * 0.6 * p > dispo) p = Math.max(p * 0.55, dispo / (t.length * 0.6));
+    return '<span style="position:absolute;left:' + cqw(x0 + 4) + ";width:" + cqw(dispo) + ";top:" + cqw(base - 0.8465 * p) + ";font-size:" + cqw(p) + ';line-height:1;white-space:nowrap;overflow:hidden">' + echap(t) + "</span>";
+  }
+  function pvCases(texte) {
+    var t = String(texte || "").toUpperCase().replace(/\s+/g, " ").trim(), c = PV.cases;
+    if (!t) return "";
+    if (t.length > c.nombre) return pvLibre(t, c.x0, c.x0 + c.pas * c.nombre, c.base);
+    return Array.from(t).map(function (car, i) { return car === " " ? "" : pvLettre(car, c.x0 + (i + 0.5) * c.pas, c.base); }).join("");
+  }
+  function pvSiret(chiffres) {
+    return Array.from(String(chiffres || "").replace(/\D/g, "").slice(0, 14)).map(function (car, i) {
+      var k = PV.siret.cases[i];
+      return pvLettre(car, (k[0] + k[1] + 1) / 2, PV.siret.base);
+    }).join("");
+  }
+  function majProcuration() {
+    if (!document.querySelector(".pv[data-pv]")) return;
+    var siren = etat.valeurs["societe-en-creation"] ? "" : valeur("SIREN-client").replace(/\D/g, "");
+    var siret = valeur("siret-client").replace(/\D/g, "");
+    var contenus = {
+      siret: pvSiret(siren && siret.length === 14 && siret.indexOf(siren) === 0 ? siret : siren.length === 9 ? siren : ""),
+      raison: pvCases(valeur("nom-societe-client")),
+      representant: pvLibre(valeur("prenom-nom-representant-client"), PV.representant.x0, PV.representant.x1, PV.representant.base),
+      qualite: pvLibre(estEI() ? "Entrepreneur individuel" : "Représentant légal", PV.qualite.x0, PV.qualite.x1, PV.qualite.base)
+    };
+    Object.keys(contenus).forEach(function (k) {
+      document.querySelectorAll('.pv[data-pv="' + k + '"]').forEach(function (n) { n.innerHTML = contenus[k]; });
+    });
   }
 
   function champsVides() {
@@ -341,7 +413,11 @@ footer { text-align: center; font-size: 12.5px; color: var(--gris); padding: 10p
     var conteneur = document.getElementById("feuilles");
     var sections = tampon.querySelectorAll("section.partie");
     Array.prototype.forEach.call(sections, function (sec, i) {
-      var f = el("article", { class: "feuille" });
+      var paysage = sec.classList.contains("procuration");
+      var f = el("article", { class: paysage ? "feuille paysage" : "feuille" });
+      if (paysage) {
+        f.appendChild(el("p", { class: "intro-pv", html: "<b>Procuration postale La Poste</b> · elle permet à Telexal de recevoir vos lettres recommandées. Elle se remplit à partir du contrat et sera signée en même temps que lui." }));
+      }
       if (i === 0) {
         f.appendChild(el("div", { class: "entete" }, [
           el("img", { src: "images/logo-telexal-cropped.webp", alt: "Telexal" }),
@@ -354,6 +430,7 @@ footer { text-align: center; font-size: 12.5px; color: var(--gris); padding: 10p
     });
     conteneur.querySelectorAll(".var").forEach(construireVar);
     majConditions();
+    majProcuration();
   }
 
   // ---------- Enregistrement ----------
@@ -390,7 +467,10 @@ footer { text-align: center; font-size: 12.5px; color: var(--gris); padding: 10p
         var d = (e.dirigeants || []).filter(function (x) { return x.type_dirigeant === "personne physique"; })[0];
         if (d) valeurs["prenom-nom-representant-client"] = (majuscules(String(d.prenoms || "").split(/[\s,]+/)[0]) + " " + String(d.nom || "").toUpperCase()).trim();
         else if (String(e.nature_juridique) === "1000" && e.nom_complet) valeurs["prenom-nom-representant-client"] = majuscules(e.nom_complet);
-        return { trouve: true, ferme: e.etat_administratif === "C", valeurs: valeurs };
+        // SIRET repris seulement si le siège est déjà chez Telexal (sinon il changera après le transfert).
+        var s = e.siege || {};
+        var chezTelexal = String(s.code_postal || "") === "67450" && /EDISON/i.test(String(s.adresse || ""));
+        return { trouve: true, ferme: e.etat_administratif === "C", ei: String(e.nature_juridique) === "1000", siret: chezTelexal && /^\d{14}$/.test(String(s.siret || "")) ? String(s.siret) : "", valeurs: valeurs };
       })
       .catch(function () { return api("siren", { siren: siren }); });
   }
@@ -401,6 +481,8 @@ footer { text-align: center; font-size: 12.5px; color: var(--gris); padding: 10p
     info.textContent = "Recherche…";
     return rechercheAnnuaire(siren).then(function (r) {
       if (!r.trouve) { info.className = "erreur"; info.textContent = r.erreur || "Entreprise introuvable."; return; }
+      etat.valeurs["entreprise-individuelle"] = !!r.ei;
+      etat.valeurs["siret-client"] = r.siret || "";
       fixer("SIREN-client", siren);
       var rapide = document.getElementById("siren-rapide");
       if (rapide && !rapide.value) rapide.value = siren;
@@ -611,7 +693,7 @@ footer { text-align: center; font-size: 12.5px; color: var(--gris); padding: 10p
     sirenRapide.value = valeur("SIREN-client");
     var creation = el("input", { type: "checkbox" });
     creation.checked = !!etat.valeurs["societe-en-creation"];
-    creation.addEventListener("change", function () { etat.valeurs["societe-en-creation"] = creation.checked; majConditions(); majReste(); enregistrerPlusTard(); });
+    creation.addEventListener("change", function () { etat.valeurs["societe-en-creation"] = creation.checked; majConditions(); majProcuration(); majReste(); enregistrerPlusTard(); });
 
     app.appendChild(el("div", { class: "carte" }, [
       el("h1", { class: "page", texte: d.titre }),
@@ -655,7 +737,7 @@ footer { text-align: center; font-size: 12.5px; color: var(--gris); padding: 10p
     app.appendChild(el("div", { class: "carte", id: "signature" }, [
       el("h2", { class: "page", texte: "Signature" }),
       el("div", { id: "manque", class: "liste-manque", hidden: "hidden" }),
-      el("label", { class: "case", style: "margin:6px 0 16px" }, [lu, el("span", { texte: "J'ai lu et j'approuve le contrat ci-dessus, conditions générales et annexes comprises." })]),
+      el("label", { class: "case", style: "margin:6px 0 16px" }, [lu, el("span", { texte: dom ? "J'ai lu et j'approuve le contrat ci-dessus, conditions générales, annexes et procuration postale comprises." : "J'ai lu et j'approuve le contrat ci-dessus, conditions générales et annexes comprises." })]),
       el("p", { class: "aide", texte: "Signez avec la souris ou le doigt :" }),
       el("canvas", { id: "pad" }),
       el("p", {}, [el("button", { type: "button", id: "effacer", class: "lien", texte: "Effacer la signature" })]),

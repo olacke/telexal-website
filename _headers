@@ -35,3 +35,7 @@
 /signature.html
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+
+# Formulaire de procuration La Poste joint aux contrats : jamais indexé
+/images/procuration-*
+  X-Robots-Tag: noindex, nofollow
